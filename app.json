@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "PROGRAM",
+    "slug": "program-social-travel",
+    "scheme": "program",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.program.travel",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F7F3"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "PROGRAM",
+      "output": "single"
+    }
+  }
+}
