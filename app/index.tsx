@@ -5,22 +5,21 @@ import { WebView } from 'react-native-webview';
 import PROGRAM_HTML from '../src/programHtml';
 
 // This is the public project URL, not a secret.
-const supabaseUrl =
-  'https://aaxzxzfwobwwdeuogeib.supabase.co';
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || ''; 
 
 // The public anon/publishable key must come from your .env file.
 const supabaseKey =
-  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ||
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-  '';
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ||
+  ''; 
 
 // Never initialize Supabase with incomplete configuration.
-const supabaseConfig = supabaseKey
+const supabaseConfig = supabaseUrl && supabaseKey
   ? { url: supabaseUrl, key: supabaseKey }
   : null;
 
 const bootstrap = `
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script>
   window.PROGRAM_SUPABASE_CONFIG = ${JSON.stringify(supabaseConfig)};
 </script>

@@ -2,8 +2,8 @@ node_modules/
 .expo/
 dist/
 web-build/
-.env
-.env.*.local
+.env*
+!.env.example
 *.log
 .DS_Store
 
@@ -12,13 +12,3 @@ web-build/
 
 expo-env.d.ts
 # @end expo-cli
-# Environment secrets
-.env
-.env.*
-!.env.example
-
-# Dependencies and generated files
-node_modules/
-.expo/
-dist/
-web-build/

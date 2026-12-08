@@ -106,3 +106,33 @@ Use two separate test accounts and two browser profiles/devices:
 - Test phone OTP only after configuring the SMS provider and allow-listing production URLs.
 
 A passing static smoke test is not a substitute for this live two-account acceptance test or a successful production export.
+
+
+## Public launch gate
+
+See [PUBLIC_LAUNCH_READINESS.md](./PUBLIC_LAUNCH_READINESS.md). This source archive is a release-preparation build, not a public-launch approval; demo interactions and live operational checks remain.
+
+## India-first 18+ release hardening
+
+This release-preparation branch adds a server-enforced **18+ self-attestation** flow:
+
+1. New users enter a date of birth at OTP signup. Supabase Auth metadata is used only to capture the initial declaration; the database copies it into a restricted `private.age_attestations` table.
+2. Existing accounts without an attestation are routed to the age-confirmation screen.
+3. A restrictive RLS policy requires an adult attestation for authenticated access to application tables. Anonymous access to trips and communities is revoked.
+4. The date of birth is not added to the public `profiles` table.
+
+**Important:** this is a self-declaration age gate, not identity-document or independent age verification. Do not describe it as verified identity or verified age. Obtain Indian legal advice on whether stronger age assurance is required for the actual launch model.
+
+### Apply the age gate in two stages
+
+The migrations are deliberately staged to avoid breaking the currently deployed app before the new age flow is live:
+
+1. Apply `202612080006_age_attestation_prerequisites.sql` first. It creates the private age-attestation table and RPC functions but does not yet restrict existing application tables.
+2. Deploy this app build. OTP signup captures date of birth, existing accounts can attest once, and authenticated startup checks the RPC.
+3. After verifying the app flow, apply `202612080007_enforce_adult_access.sql`. It adds the Auth signup trigger, restrictive 18+ RLS policies, removes anonymous trip/community reads and validates trip dates at the database boundary.
+
+Do not apply stage 2 before the updated app is deployed and verified. Otherwise the previous app build cannot complete age attestation and authenticated table access will be blocked. Test underage rejection, adult signup, existing-account attestation and RLS access before opening registration.
+
+### Launch documentation drafts
+
+See `docs/` for the production release checklist, community guidelines, safety policy, privacy notice template and terms template. The privacy/terms templates contain operator-specific placeholders and must be completed and reviewed by Indian counsel before publishing.
