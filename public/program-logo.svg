@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title desc"><title id="title">PROGRAM</title><desc id="desc">PROGRAM — Good plans. Better people.</desc><defs><linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8EF0B7"/><stop offset="1" stop-color="#24C879"/></linearGradient></defs><g transform="translate(14 12)"><path d="M62 34h110c49 0 82 28 82 72 0 46-36 78-89 78h-38v-43h36c27 0 43-13 43-34 0-20-15-32-42-32h-57v147H62z" fill="#F6FAF7"/><path d="M35 164C80 95 174 48 252 52c-29 13-52 29-71 49-42 45-88 79-146 88-17 3-25-10 0-25z" fill="none" stroke="url(#mint)" stroke-width="13" stroke-linecap="round"/><path d="M273 13l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="url(#mint)"/></g><text x="330" y="132" fill="#F6FAF7" font-family="Arial,Helvetica,sans-serif" font-size="77" font-weight="800" letter-spacing="2" text-anchor="middle">PROGRAM</text><text x="330" y="178" fill="#AFC4B7" font-family="Arial,Helvetica,sans-serif" font-size="22" letter-spacing="2" text-anchor="middle">GOOD PLANS. BETTER PEOPLE.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" role="img" aria-labelledby="title desc">
+<title id="title">PROGRAM</title><desc id="desc">PROGRAM — Good plans. Better people.</desc>
+<defs><linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5F3C7"/><stop offset="1" stop-color="#56C99A"/></linearGradient></defs>
+<g transform="translate(18 18)">
+ <path d="M76 16h64c43 0 70 25 70 64s-28 65-72 65h-25v-34h25c22 0 36-11 36-30 0-18-13-29-35-29h-29v105H76z" fill="#F4F8F5"/>
+ <path d="M24 117c25-37 61-66 105-88" fill="none" stroke="url(#mint)" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="24" cy="117" r="9" fill="#63D6A2"/><circle cx="129" cy="29" r="9" fill="#63D6A2"/>
+ <path d="M226 15l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="#8BE5B7"/>
+</g>
+<text x="278" y="105" fill="#F4F8F5" font-family="Inter,Arial,sans-serif" font-size="76" font-weight="750" letter-spacing="1.5">PROGRAM</text>
+<text x="282" y="146" fill="#B7C9BF" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="500" letter-spacing="1.2">GOOD PLANS. BETTER PEOPLE.</text>
+</svg>

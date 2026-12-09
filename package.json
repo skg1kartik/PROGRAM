@@ -12,7 +12,10 @@
     "build:web": "expo export --platform web",
     "serve:web": "expo serve",
     "test:smoke": "node --test tests/smoke.test.cjs",
-    "test:production": "node --test tests/smoke.test.cjs tests/production-hardening.test.cjs"
+    "sync:html": "node scripts/sync-html.cjs",
+    "prestart": "node scripts/sync-html.cjs",
+    "preweb": "node scripts/sync-html.cjs",
+    "prebuild:web": "node scripts/sync-html.cjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
