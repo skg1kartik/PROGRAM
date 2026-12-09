@@ -13,13 +13,12 @@ export type CreateTripInput = {
 };
 
 export const programApi = {
-  async sendPhoneOtp(phone: string) {
+  async signUpWithEmail(email: string, password: string, dateOfBirth: string) {
     const db = requireSupabase();
-    return db.auth.signInWithOtp({ phone, options: { shouldCreateUser: true } });
+    return db.auth.signUp({ email, password, options: { data: { date_of_birth: dateOfBirth } } });
   },
-  async verifyPhoneOtp(phone: string, token: string) {
-    const db = requireSupabase();
-    return db.auth.verifyOtp({ phone, token, type: 'sms' });
+  async signInWithEmail(email: string, password: string) {
+    return requireSupabase().auth.signInWithPassword({ email, password });
   },
   async signOut() {
     return requireSupabase().auth.signOut();

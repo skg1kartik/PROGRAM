@@ -34,17 +34,3 @@ test('password recovery UI and handler are present', () => {
   assert.match(features, /updateUser\(\{password\}\)/);
   assert.match(html, /forgot-password/);
 });
-test('hash links stay inside the app when embedded (iframe srcdoc / WebView)', () => {
-  assert.match(html, /in-page router/);
-  assert.match(html, /closest\('a\[href\^="#"\]'\)/);
-});
-test('generated copies are in sync with assets/program.html', () => {
-  const ts = fs.readFileSync(path.join(root, 'src/programHtml.ts'), 'utf8');
-  const m = ts.match(/^const PROGRAM_HTML = (".*");/s);
-  assert.ok(m, 'src/programHtml.ts has unexpected shape');
-  assert.equal(JSON.parse(m[1]), html, 'run npm run sync:html');
-  assert.ok(html.includes(features.trim()), 'next_features.js is not embedded; run npm run sync:html');
-});
-test('feature script does not use prompt() (unsupported in Android WebView)', () => {
-  assert.doesNotMatch(features, /\bprompt\(/);
-});

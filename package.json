@@ -9,13 +9,11 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
-    "build:web": "expo export --platform web",
+    "build:web": "npm run sync:html && expo export --platform web",
     "serve:web": "expo serve",
     "test:smoke": "node --test tests/smoke.test.cjs",
-    "sync:html": "node scripts/sync-html.cjs",
-    "prestart": "node scripts/sync-html.cjs",
-    "preweb": "node scripts/sync-html.cjs",
-    "prebuild:web": "node scripts/sync-html.cjs"
+    "test:production": "node --test tests/smoke.test.cjs tests/production-hardening.test.cjs tests/web-entry.test.cjs",
+    "sync:html": "node scripts/sync-program-html.cjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",

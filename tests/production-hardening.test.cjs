@@ -40,3 +40,30 @@ test('embedded HTML is regenerated from the source HTML', () => {
   const expected = JSON.stringify(html);
   assert.ok(embedded.includes(expected), 'src/programHtml.ts must contain the exact current assets/program.html');
 });
+
+test('live follow and connection actions are backed by database operations, not placeholder toasts', () => {
+  assert.match(html, /from\('user_follows'\)/);
+  assert.match(html, /from\('connection_requests'\)/);
+  assert.doesNotMatch(html, /Connection requests are being moved to the live member system/);
+  assert.doesNotMatch(html, /Use Find people to follow verified live PROGRAM members/);
+});
+
+test('plan creation collects real database dates and validates the date range', () => {
+  assert.match(html, /id="pdstart" type="date"/);
+  assert.match(html, /id="pdend" type="date"/);
+  assert.match(html, /Choose a start date and end date/);
+  assert.match(html, /Choose today or a future date/);
+});
+
+test('connection requests migration applies RLS and adult-only access', () => {
+  const migration = fs.readFileSync(path.join(root, 'supabase/migrations/20261209002445_connection_requests.sql'), 'utf8');
+  assert.match(migration, /create table if not exists public\.connection_requests/i);
+  assert.match(migration, /enable row level security/i);
+  assert.match(migration, /private\.is_adult\(\)/i);
+  assert.match(migration, /Recipients decide pending requests/i);
+});
+
+test('modal actions are not immediately erased by the delegated click rerender', () => {
+  assert.match(html, /const managed=\[[^\]]*'newcommunity'[^\]]*'createcommunity'[^\]]*'pubpost'[^\]]*'openReport'[^\]]*'submitreport'[^\]]*\]/);
+  assert.match(html, /if\(!managed\.includes\(a\)\)\{save\(\);render\(\)\}/);
+});
